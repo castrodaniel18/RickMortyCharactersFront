@@ -1,0 +1,140 @@
+.popover {
+  position: absolute;
+  z-index: 30;
+  width: 320px;
+  padding: 12px;
+
+  border-radius: var(--radius);
+  border: 1px solid rgba(165, 255, 108, 0.22);
+
+  background: rgba(7, 11, 20, 0.92);
+  box-shadow: var(--shadow), var(--glow-portal);
+
+  backdrop-filter: blur(10px);
+
+  transform-origin: bottom right;
+  animation: popIn 120ms ease-out;
+}
+
+.popover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: var(--radius);
+
+  background:
+    radial-gradient(600px 160px at 20% 0%, rgba(165, 255, 108, 0.12), transparent 65%),
+    radial-gradient(600px 160px at 85% 10%, rgba(41, 243, 255, 0.10), transparent 65%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 40%);
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header de la preview */
+.headOnly {
+  position: relative;
+  display: grid;
+  gap: 8px;
+}
+
+.name {
+  margin: 0;
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: 0.2px;
+  line-height: 1.15;
+
+  color: rgba(240, 252, 255, 0.96);
+  text-shadow: 0 0 16px rgba(165, 255, 108, 0.08);
+}
+
+/* Badges */
+.badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.badge,
+.badgeMuted {
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+
+  border: 1px solid rgba(165, 255, 108, 0.16);
+  background: rgba(12, 18, 34, 0.55);
+  line-height: 1;
+}
+
+.badgeMuted {
+  color: rgba(240, 252, 255, 0.74);
+  border-color: rgba(41, 243, 255, 0.18);
+}
+
+.badge[data-status="Alive"] {
+  border-color: rgba(92, 255, 157, 0.55);
+  color: rgba(92, 255, 157, 0.95);
+  box-shadow: 0 0 0 1px rgba(92, 255, 157, 0.10);
+}
+
+.badge[data-status="Dead"] {
+  border-color: rgba(255, 77, 109, 0.55);
+  color: rgba(255, 77, 109, 0.95);
+  box-shadow: 0 0 0 1px rgba(255, 77, 109, 0.10);
+}
+
+/* Chips */
+.chipGroup {
+  position: relative;
+  margin-top: 12px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 6px 10px;
+  border-radius: 999px;
+
+  font-size: 12px;
+  line-height: 1;
+
+  border: 1px solid rgba(165, 255, 108, 0.18);
+  background: rgba(12, 18, 34, 0.55);
+  color: rgba(240, 252, 255, 0.88);
+
+  white-space: nowrap;
+}
+
+.key {
+  font-weight: 800;
+  color: rgba(240, 252, 255, 0.95);
+}
+
+/* Loading / error */
+.state {
+  position: relative;
+  font-size: 13px;
+  color: rgba(240, 252, 255, 0.66);
+}
+
+.error {
+  position: relative;
+  color: rgba(255, 77, 109, 0.95);
+}

@@ -1,0 +1,105 @@
+.locationTitle {
+  margin: 0 0 var(--space-2) 0;
+  font-size: 13px;
+  color: rgba(240, 252, 255, 0.70);
+  letter-spacing: 0.15px;
+}
+
+.locationTitle strong {
+  color: rgba(165, 255, 108, 0.92);
+  text-shadow: 0 0 14px rgba(165, 255, 108, 0.10);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+
+.card {
+  text-decoration: none;
+  color: inherit;
+
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 12px;
+  align-items: center;
+
+  padding: 10px;
+  border-radius: var(--radius);
+
+  border: 1px solid rgba(41, 243, 255, 0.22);
+  background: rgba(12, 18, 34, 0.62);
+  box-shadow: var(--shadow-soft);
+
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(41, 243, 255, 0.45);
+  background: rgba(12, 18, 34, 0.72);
+  box-shadow: var(--shadow), 0 0 0 1px rgba(41, 243, 255, 0.10);
+}
+
+.card:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 12px;
+
+  border: 1px solid rgba(165, 255, 108, 0.14);
+  box-shadow: 0 0 0 1px rgba(165, 255, 108, 0.06), 0 0 18px rgba(165, 255, 108, 0.06);
+  filter: saturate(1.05) contrast(1.05);
+}
+
+.meta {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.name {
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: 0.15px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sub {
+  font-size: 12px;
+  color: rgba(240, 252, 255, 0.60);
+}
+
+.state {
+  margin: 0;
+  padding: 12px 14px;
+
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+
+  background: linear-gradient(
+    180deg,
+    rgba(12, 18, 34, 0.72),
+    rgba(16, 26, 51, 0.55)
+  );
+
+  box-shadow: var(--shadow-soft);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.error {
+  color: rgba(255, 77, 109, 0.95);
+  border-color: rgba(255, 77, 109, 0.35);
+  box-shadow: 0 0 0 1px rgba(255, 77, 109, 0.10), 0 0 24px rgba(255, 77, 109, 0.10);
+}

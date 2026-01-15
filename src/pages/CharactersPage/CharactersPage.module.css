@@ -1,0 +1,130 @@
+.page {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  line-height: 1.1;
+  text-shadow: 0 0 18px rgba(165, 255, 108, 0.08);
+}
+
+.subtitle {
+  margin: 8px 0 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+.state {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  background: linear-gradient(
+    180deg,
+    rgba(12, 18, 34, 0.72),
+    rgba(16, 26, 51, 0.55)
+  );
+
+  box-shadow: var(--shadow-soft);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.error {
+  color: rgba(255, 77, 109, 0.95);
+  border-color: rgba(255, 77, 109, 0.35);
+  box-shadow: 0 0 0 1px rgba(255, 77, 109, 0.10),
+    0 0 24px rgba(255, 77, 109, 0.10);
+}
+
+.summary {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  background: rgba(12, 18, 34, 0.58);
+  box-shadow: var(--shadow-soft);
+}
+
+.count {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.muted {
+  color: rgba(240, 252, 255, 0.55);
+  margin-left: 6px;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.chip {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+
+  border: 1px solid rgba(165, 255, 108, 0.18);
+  background: rgba(11, 16, 32, 0.35);
+  color: rgba(240, 252, 255, 0.88);
+
+  box-shadow: 0 0 0 1px rgba(165, 255, 108, 0.06),
+    0 0 18px rgba(165, 255, 108, 0.06);
+}
+
+.clearInline {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+
+  border: 1px solid rgba(41, 243, 255, 0.35);
+  background: rgba(41, 243, 255, 0.12);
+  color: rgba(240, 252, 255, 0.92);
+
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease,
+    background 120ms ease;
+}
+
+.clearInline:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(41, 243, 255, 0.55);
+  background: rgba(41, 243, 255, 0.16);
+}
+
+.clearInline:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}

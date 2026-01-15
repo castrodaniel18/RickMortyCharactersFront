@@ -1,0 +1,153 @@
+.cardWrap {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  height: 100%;
+}
+
+.cardWrapActive {
+  z-index: 60;
+}
+
+.previewAnchorRight {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  transform: translateY(-105%);
+  z-index: 100;
+}
+
+.card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  text-decoration: none;
+  color: inherit;
+
+  border-radius: var(--radius);
+  overflow: hidden;
+
+  background: linear-gradient(
+    180deg,
+    rgba(16, 26, 51, 0.85),
+    rgba(12, 18, 34, 0.85)
+  );
+
+  border: 1px solid rgba(165, 255, 108, 0.16);
+  box-shadow: var(--shadow-soft);
+
+  transition: transform 140ms ease, border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(165, 255, 108, 0.32);
+  box-shadow: var(--shadow), 0 0 0 1px rgba(165, 255, 108, 0.10);
+}
+
+.card:focus-visible {
+  outline: none;
+  box-shadow: var(--focus), var(--shadow-soft);
+}
+
+.image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: block;
+  object-fit: cover;
+  filter: saturate(1.05) contrast(1.05);
+}
+
+.body {
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.15px;
+
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  word-break: break-word;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  line-height: 1;
+
+  border: 1px solid var(--border);
+  color: var(--muted);
+
+  background: rgba(7, 11, 20, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+.badge[data-status="Alive"] {
+  border-color: rgba(92, 255, 157, 0.55);
+  color: rgba(92, 255, 157, 0.95);
+  box-shadow: 0 0 0 1px rgba(92, 255, 157, 0.10);
+}
+
+.badge[data-status="Dead"] {
+  border-color: rgba(255, 77, 109, 0.55);
+  color: rgba(255, 77, 109, 0.95);
+  box-shadow: 0 0 0 1px rgba(255, 77, 109, 0.10);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 12px;
+  line-height: 1.3;
+
+  white-space: nowrap;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.species {
+  flex: 0 0 auto;
+  color: var(--muted);
+
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+/* Separador */
+.dot {
+  flex: 0 0 auto;
+  color: rgba(240, 252, 255, 0.35);
+}
+
+/* Location se corta si hace falta */
+.location {
+  flex: 1 1 auto;
+  min-width: 0;
+
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
